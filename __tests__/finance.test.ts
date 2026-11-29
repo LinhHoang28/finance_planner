@@ -27,13 +27,16 @@ describe("wishlistProgress", () => {
 });
 
 describe("crossedMilestones", () => {
-  test("vượt qua nhiều mốc cùng lúc", () => {
+  test("vượt qua nhiều mốc cùng lúc (50, 75, 100)", () => {
     expect(crossedMilestones(40, 80)).toEqual([50, 75]);
+    expect(crossedMilestones(40, 100)).toEqual([50, 75, 100]);
+    expect(crossedMilestones(70, 100)).toEqual([75, 100]);
   });
 
   test("không vượt mốc nào hoặc giảm tiến độ", () => {
     expect(crossedMilestones(50, 74)).toEqual([]);
     expect(crossedMilestones(80, 60)).toEqual([]);
+    expect(crossedMilestones(100, 100)).toEqual([]);
   });
 });
 

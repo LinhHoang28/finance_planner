@@ -6,8 +6,45 @@ const vnd = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 0,
 });
 
+const vndDigits = new Intl.NumberFormat('vi-VN', {
+  maximumFractionDigits: 0,
+});
+
+export type VNDParts = {
+  isNegative: boolean;
+  sign: '-' | '';
+  digits: string;
+  unit: 'đ';
+};
+
 export function formatVND(amount: number) {
   return vnd.format(amount);
+}
+
+export function formatVNDParts(amount: number): VNDParts {
+  const normalized = Math.trunc(amount);
+  const isNegative = normalized < 0;
+  return {
+    isNegative,
+    sign: isNegative ? '-' : '',
+    digits: vndDigits.format(Math.abs(normalized)),
+    unit: 'đ',
+  };
+}
+
+export const CATEGORY_LABELS: Record<string, string> = {
+  FOOD: "Ăn uống",
+  TRANSPORT: "Di chuyển",
+  ENTERTAINMENT: "Giải trí",
+  SHOPPING: "Mua sắm",
+  BILLS: "Hoá đơn",
+  SALARY: "Lương",
+  INVESTMENT: "Đầu tư",
+  OTHER: "Khác",
+};
+
+export function categoryLabel(category: string) {
+  return CATEGORY_LABELS[category] ?? category;
 }
 
 export function startOfMonth(d = new Date()) {
