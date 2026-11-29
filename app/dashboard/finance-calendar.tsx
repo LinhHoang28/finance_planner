@@ -156,14 +156,12 @@ export function FinanceCalendar({
   const selectedDayTxs = txListByDate.get(selectedISO) ?? [];
 
   const tagStyle: Record<NoteTag, string> = {
-    INCOME:
-      "border-emerald-700/25 bg-emerald-600/8 text-accent-ink dark:border-emerald-400/25 dark:bg-emerald-500/12",
-    BILL: "border-danger/25 bg-danger/8 text-danger",
-    REMINDER:
-      "border-border bg-muted text-foreground",
+    INCOME: "border-income/30 bg-income/10 text-income",
+    BILL: "border-expense/30 bg-expense/10 text-expense",
+    REMINDER: "border-accent-2/35 bg-accent-2/10 text-warning",
   };
 
-  const navBtnClass = `inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-border bg-card px-2.5 text-13 font-medium text-foreground transition-colors hover:bg-muted sm:px-3 ${FOCUS_RING_CLASS}`;
+  const navBtnClass = `inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-border bg-surface px-3 text-13 font-medium text-foreground transition-colors duration-150 hover:bg-surface-2 ${FOCUS_RING_CLASS}`;
 
   return (
     <section className="glass-card space-y-5 !p-5">
@@ -181,10 +179,10 @@ export function FinanceCalendar({
               {month + 1}/{year}
             </span>
           </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">{c.hint}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{c.hint}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             data-slot="cal-prev"
@@ -233,7 +231,7 @@ export function FinanceCalendar({
             return (
               <div
                 key={`empty-${idx}`}
-                className="min-h-14 rounded-lg bg-muted/40 sm:min-h-24"
+                className="min-h-14 rounded-lg bg-surface-2 sm:min-h-24"
               />
             );
           }
@@ -246,6 +244,21 @@ export function FinanceCalendar({
           const dayTxs = txListByDate.get(iso) ?? [];
           const hasIncome = dayTxs.some((tx) => tx.type === "INCOME");
           const hasExpense = dayTxs.some((tx) => tx.type === "EXPENSE");
+          const hiddenTxs = Math.max(0, dayTxs.length - 2);
+          const hiddenNotes = Math.max(0, dayNotes.length - 1);
+          const hiddenTotal = hiddenTxs + hiddenNotes;
+          const hiddenLabel =
+            hiddenTxs > 0 && hiddenNotes > 0
+              ? `+${hiddenTotal} ${c.moreItemsSuffix}`
+              : hiddenTxs > 0
+                ? `+${hiddenTxs} ${c.moreTxsSuffix}`
+                : `+${hiddenNotes} ${c.moreNotesSuffix}`;
+          const hiddenTitle = [
+            ...dayNotes.slice(1).map((n) => `${c.noteTitlePrefix} ${n.text}`),
+            ...dayTxs
+              .slice(2)
+              .map((tx) => `${tx.description}: ${formatVND(tx.amount)}`),
+          ].join(" • ");
 
           return (
             <div
@@ -260,17 +273,17 @@ export function FinanceCalendar({
                   setSelectedISO(iso);
                 }
               }}
-              className={`relative flex min-h-14 min-w-0 cursor-pointer flex-col justify-between rounded-lg border p-1.5 text-left text-xs transition-colors sm:min-h-24 sm:p-2 ${FOCUS_RING_CLASS} ${
+              className={`relative flex min-h-14 min-w-0 cursor-pointer flex-col justify-between rounded-lg border p-2 text-left text-xs transition-colors duration-150 sm:min-h-24 ${FOCUS_RING_CLASS} ${
                 isSelected
-                  ? "border-accent bg-accent/[0.05] ring-1 ring-accent dark:border-accent-ink dark:ring-accent-ink"
+                  ? "border-accent bg-accent-soft ring-1 ring-accent"
                   : isToday
-                    ? "border-accent/60 bg-muted/50 dark:border-accent-ink/60"
-                    : "border-border bg-card hover:border-input"
+                    ? "border-accent/60 bg-surface-2"
+                    : "border-border bg-surface hover:border-input"
               }`}
             >
               <div className="flex items-center justify-between gap-1">
                 <span
-                  className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold tabular-nums ${
+                  className={`inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-semibold tabular-nums ${
                     isToday
                       ? "bg-accent text-accent-foreground"
                       : "text-foreground"
@@ -280,7 +293,7 @@ export function FinanceCalendar({
                 </span>
 
                 {isToday && (
-                  <span className="hidden rounded-sm border border-border bg-card px-1.5 py-0.5 text-[11px] font-medium text-accent-ink sm:inline">
+                  <span className="hidden rounded-md border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-accent sm:inline">
                     {c.todayBadge}
                   </span>
                 )}
@@ -292,19 +305,19 @@ export function FinanceCalendar({
                   {hasIncome && (
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-accent dark:bg-accent-ink"
+                      className="h-1.5 w-1.5 rounded-full bg-income"
                     />
                   )}
                   {hasExpense && (
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-danger"
+                      className="h-1.5 w-1.5 rounded-full bg-expense"
                     />
                   )}
                   {dayNotes.length > 0 && (
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-cat-bills"
+                      className="h-1.5 w-1.5 rounded-full bg-accent-2"
                     />
                   )}
                 </div>
@@ -327,8 +340,8 @@ export function FinanceCalendar({
                     key={`${iso}-tx-${i}`}
                     className={`truncate rounded-sm border px-1.5 py-0.5 text-[11px] leading-snug font-medium ${
                       tx.type === "INCOME"
-                        ? "border-emerald-700/25 bg-emerald-600/8 text-accent-ink dark:border-emerald-400/25 dark:bg-emerald-500/12"
-                        : "border-danger/25 bg-danger/8 text-danger"
+                        ? "border-income/30 bg-income/10 text-income"
+                        : "border-expense/30 bg-expense/10 text-expense"
                     }`}
                     title={`${tx.type === "INCOME" ? "+" : "-"}${formatVND(tx.amount)} — ${tx.description}`}
                   >
@@ -336,15 +349,12 @@ export function FinanceCalendar({
                   </div>
                 ))}
 
-                {dayTxs.length + Math.max(0, dayNotes.length - 1) > 2 && (
+                {hiddenTotal > 0 && (
                   <div
                     className="truncate text-[11px] text-muted-foreground tabular-nums"
-                    title={dayTxs
-                      .slice(2)
-                      .map((tx) => `${tx.description}: ${formatVND(tx.amount)}`)
-                      .join(" • ")}
+                    title={hiddenTitle}
                   >
-                    +{dayTxs.length - 2} {c.moreTxsSuffix}
+                    {hiddenLabel}
                   </div>
                 )}
               </div>
@@ -353,7 +363,7 @@ export function FinanceCalendar({
         })}
       </div>
 
-      <div className="space-y-3 rounded-lg border border-border bg-muted/40 p-4">
+      <div className="space-y-3 rounded-lg border border-border bg-surface-2 p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-sm font-semibold text-foreground">
             {c.noteBoxHeading}{" "}
@@ -421,9 +431,9 @@ export function FinanceCalendar({
                   data-slot="cal-delete-note"
                   disabled={isPending}
                   onClick={() => handleDeleteNote(n.id)}
-                  className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-danger disabled:pointer-events-none disabled:opacity-50 ${FOCUS_RING_CLASS}`}
+                  className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1 rounded-lg px-3 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:bg-surface hover:text-expense disabled:pointer-events-none disabled:opacity-50 ${FOCUS_RING_CLASS}`}
                 >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
                   <span>{c.deleteBtn}</span>
                 </button>
               </li>

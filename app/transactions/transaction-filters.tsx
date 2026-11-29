@@ -25,9 +25,9 @@ export function TransactionFilters(f: Filters) {
     f.range !== "this-month" || Boolean(f.type) || Boolean(f.category);
 
   return (
-    <div className="space-y-2.5">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="grid gap-1.5">
+    <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid gap-2">
           <label
             htmlFor="filter-range"
             className="text-13 font-medium text-foreground"
@@ -53,7 +53,7 @@ export function TransactionFilters(f: Filters) {
           </div>
         </div>
 
-        <div className="grid gap-1.5">
+        <div className="grid gap-2">
           <label
             htmlFor="filter-type"
             className="text-13 font-medium text-foreground"
@@ -79,7 +79,7 @@ export function TransactionFilters(f: Filters) {
           </div>
         </div>
 
-        <div className="grid gap-1.5">
+        <div className="grid gap-2">
           <label
             htmlFor="filter-category"
             className="text-13 font-medium text-foreground"
@@ -115,9 +115,9 @@ export function TransactionFilters(f: Filters) {
             type="button"
             data-slot="reset-filter"
             onClick={() => router.replace("/transactions")}
-            className={`-mr-2 inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-accent-ink hover:bg-muted hover:underline ${FOCUS_RING_CLASS}`}
+            className={`-mr-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-13 font-medium text-accent transition-colors duration-150 hover:bg-surface-2 hover:underline ${FOCUS_RING_CLASS}`}
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>{flt.resetDefault}</span>
           </button>
         </div>

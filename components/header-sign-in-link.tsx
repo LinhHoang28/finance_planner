@@ -17,7 +17,7 @@ export function HeaderSignInLink() {
   return (
     <Link
       href="/login"
-      className={`inline-flex h-9 shrink-0 items-center rounded-lg bg-accent px-2.5 text-13 font-medium whitespace-nowrap text-accent-foreground transition-colors hover:bg-accent-hover sm:px-3.5 ${FOCUS_RING_CLASS}`}
+      className={`inline-flex h-9 shrink-0 items-center rounded-lg bg-accent px-3 text-13 font-medium whitespace-nowrap text-accent-foreground transition-colors duration-150 hover:bg-accent-hover sm:px-4 ${FOCUS_RING_CLASS}`}
     >
       {t.nav.signIn}
     </Link>

@@ -6,10 +6,6 @@ import { useLocale } from "@/components/locale-provider";
 import { SignOutButton } from "@/components/sign-out-button";
 import { FOCUS_RING_CLASS } from "@/lib/ui-labels";
 
-/**
- * Avatar (chữ cái đầu) + tên người dùng; bấm mở bảng nhỏ chứa "Đăng xuất".
- * Dùng Popover thay cho Menu để phím Tab vẫn đi vào nút Đăng xuất như bình thường.
- */
 export function UserMenu({ name }: { name: string }) {
   const { t } = useLocale();
   const initial = (Array.from(name.trim())[0] ?? "?").toUpperCase();
@@ -21,11 +17,11 @@ export function UserMenu({ name }: { name: string }) {
           type="button"
           data-slot="user-menu-trigger"
           aria-label={`${t.nav.hello} ${name}`}
-          className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-md px-1 text-sm font-medium text-foreground transition-colors hover:bg-muted md:px-2 ${FOCUS_RING_CLASS}`}
+          className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-md px-1.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-2 md:px-2 ${FOCUS_RING_CLASS}`}
         >
           <span
             aria-hidden="true"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-xs font-medium text-foreground"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-surface-2 text-xs font-medium text-foreground"
           >
             {initial}
           </span>
@@ -41,7 +37,7 @@ export function UserMenu({ name }: { name: string }) {
         <PopoverPrimitive.Content
           align="end"
           sideOffset={8}
-          className="z-50 w-56 rounded-lg border border-border bg-surface p-1 text-sm text-foreground shadow-sm outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+          className="z-50 w-56 rounded-xl border border-border bg-surface p-1 text-sm text-foreground shadow-sm outline-none"
         >
           <p
             className="truncate px-3 py-2 text-13 text-muted-foreground"

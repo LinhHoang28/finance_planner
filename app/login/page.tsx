@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
-import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useLocale } from "@/components/locale-provider";
 import { Button } from "@/components/ui/button";
@@ -79,9 +78,9 @@ export default function LoginPage() {
   }
 
   const tabClass = (active: boolean) =>
-    `-mb-px inline-flex min-h-10 cursor-pointer items-center justify-center border-b-2 px-2 py-2 text-sm transition-colors ${FOCUS_RING_CLASS} ${
+    `-mb-px inline-flex min-h-10 cursor-pointer items-center justify-center border-b-2 px-2 py-2 text-sm transition-colors duration-150 ${FOCUS_RING_CLASS} ${
       active
-        ? "border-accent font-semibold text-foreground dark:border-accent-ink"
+        ? "border-accent font-semibold text-accent"
         : "border-transparent font-medium text-muted-foreground hover:text-foreground"
     }`;
 
@@ -91,7 +90,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-1 items-center justify-center py-8">
-      <Card className="mx-auto w-full max-w-[420px] rounded-2xl border border-border bg-card ring-0 [--card-spacing:--spacing(6)]">
+      <Card className="mx-auto w-full max-w-[420px] rounded-xl border border-border bg-surface shadow-card [--card-spacing:--spacing(6)]">
         <CardHeader className="space-y-4">
           <div className="space-y-1">
             <CardTitle className="text-xl font-semibold text-foreground">
@@ -133,7 +132,7 @@ export default function LoginPage() {
         <CardContent className="space-y-5">
           <form onSubmit={handleSubmit} className="grid gap-4">
             {isSignUp && (
-              <div className="grid gap-1.5">
+              <div className="grid gap-2">
                 <label
                   htmlFor="login-name"
                   className="text-13 font-medium text-foreground"
@@ -147,19 +146,19 @@ export default function LoginPage() {
                   autoComplete="name"
                   aria-invalid={Boolean(nameErr)}
                   placeholder={t.login.fullNamePlaceholder}
-                  className={`h-10 w-full rounded-md placeholder:text-slate-500 dark:placeholder:text-zinc-400 ${
-                    nameErr ? "border-danger" : ""
+                  className={`h-10 w-full rounded-md ${
+                    nameErr ? "border-expense" : ""
                   }`}
                 />
                 {nameErr && (
-                  <p role="alert" className="text-13 text-danger">
+                  <p role="alert" className="text-13 text-expense">
                     {nameErr}
                   </p>
                 )}
               </div>
             )}
 
-            <div className="grid gap-1.5">
+            <div className="grid gap-2">
               <label
                 htmlFor="login-email"
                 className="text-13 font-medium text-foreground"
@@ -173,36 +172,24 @@ export default function LoginPage() {
                 autoComplete="email"
                 aria-invalid={Boolean(emailErr)}
                 placeholder={t.login.emailPlaceholder}
-                className={`h-10 w-full rounded-md placeholder:text-slate-500 dark:placeholder:text-zinc-400 ${
-                  emailErr ? "border-danger" : ""
+                className={`h-10 w-full rounded-md ${
+                  emailErr ? "border-expense" : ""
                 }`}
               />
               {emailErr && (
-                <p role="alert" className="text-13 text-danger">
+                <p role="alert" className="text-13 text-expense">
                   {emailErr}
                 </p>
               )}
             </div>
 
-            <div className="grid gap-1.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <label
-                  htmlFor="login-password"
-                  className="text-13 font-medium text-foreground"
-                >
-                  {t.login.passwordLabel}
-                </label>
-                {!isSignUp && (
-                  <button
-                    type="button"
-                    data-slot="forgot-password"
-                    onClick={() => toast.info(t.login.forgotPasswordNotice)}
-                    className={`-my-1.5 inline-flex min-h-9 cursor-pointer items-center rounded-md px-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:underline ${FOCUS_RING_CLASS}`}
-                  >
-                    {t.login.forgotPassword}
-                  </button>
-                )}
-              </div>
+            <div className="grid gap-2">
+              <label
+                htmlFor="login-password"
+                className="text-13 font-medium text-foreground"
+              >
+                {t.login.passwordLabel}
+              </label>
 
               <div className="relative">
                 <input
@@ -212,8 +199,8 @@ export default function LoginPage() {
                   autoComplete={isSignUp ? "new-password" : "current-password"}
                   aria-invalid={Boolean(passwordErr)}
                   placeholder={t.login.passwordPlaceholder}
-                  className={`h-10 w-full rounded-md pr-10 placeholder:text-slate-500 dark:placeholder:text-zinc-400 ${
-                    passwordErr ? "border-danger" : ""
+                  className={`h-10 w-full rounded-md pr-10 ${
+                    passwordErr ? "border-expense" : ""
                   }`}
                 />
                 <button
@@ -225,7 +212,7 @@ export default function LoginPage() {
                       : t.login.showPasswordAria
                   }
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className={`absolute top-1/2 right-0.5 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground ${FOCUS_RING_CLASS}`}
+                  className={`absolute top-1/2 right-1 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-2 hover:text-foreground ${FOCUS_RING_CLASS}`}
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -236,7 +223,7 @@ export default function LoginPage() {
               </div>
 
               {passwordErr && (
-                <p role="alert" className="text-13 text-danger">
+                <p role="alert" className="text-13 text-expense">
                   {passwordErr}
                 </p>
               )}
@@ -262,7 +249,7 @@ export default function LoginPage() {
           <Button
             type="button"
             variant="outline"
-            className={`h-10 w-full cursor-pointer gap-2 rounded-lg border-border bg-surface font-medium text-foreground hover:bg-muted ${FOCUS_RING_CLASS}`}
+            className={`h-10 w-full cursor-pointer gap-2 rounded-lg border-border bg-surface font-medium text-foreground hover:bg-surface-2 ${FOCUS_RING_CLASS}`}
             onClick={() =>
               authClient.signIn.social({
                 provider: "github",

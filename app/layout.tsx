@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import Link from "next/link";
 import { Wallet } from "lucide-react";
 import { Toaster } from "sonner";
@@ -9,6 +9,7 @@ import { LanguageToggle } from "@/components/language-toggle";
 import { LocaleProvider } from "@/components/locale-provider";
 import { MobileNav } from "@/components/mobile-nav";
 import { NavLinks } from "@/components/nav-links";
+import { SiteFooter } from "@/components/site-footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
@@ -19,19 +20,27 @@ import { FOCUS_RING_CLASS } from "@/lib/ui-labels";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-// Một họ chữ sans duy nhất cho toàn giao diện (kể cả số tiền, dùng tabular-nums).
-// Chỉ nạp 3 độ đậm: 400 nội dung, 500 nhãn, 600 tiêu đề.
-const plexSans = IBM_Plex_Sans({
+const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-sans-ui",
 });
 
-export const metadata: Metadata = {
-  title: "Finance Planner",
-  description: "Ứng dụng quản lý chi tiêu cá nhân",
-};
+// Khởi tạo sớm class .dark trong <head> để tránh nháy nền khi tải trang
+const THEME_INIT_SCRIPT = `(function(){try{var d=document.documentElement,t=localStorage.getItem("theme")||"system",m=window.matchMedia("(prefers-color-scheme: dark)").matches,k=t==="dark"||(t==="system"&&m);d.classList.remove("light","dark");d.classList.add(k?"dark":"light");d.style.colorScheme=k?"dark":"light"}catch(e){}})();`;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = getDict(locale);
+  return {
+    title: {
+      default: t.meta.title,
+      template: `%s · ${t.meta.title}`,
+    },
+    description: t.meta.description,
+  };
+}
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [session, locale] = await Promise.all([getSession(), getLocale()]);
@@ -44,41 +53,52 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={cn(
         "h-full",
         "antialiased",
-        plexSans.variable,
+        beVietnamPro.variable,
         "font-sans",
       )}
     >
-      <body className="flex min-h-dvh flex-col bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <head>
+        <script
+          id="theme-init"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
+      </head>
+      <body className="flex min-h-dvh flex-col bg-bg text-text">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
           <LocaleProvider locale={locale}>
-            {/* Navbar 56px: nền + viền chạy hết chiều ngang, nội dung nằm trong Container */}
             <header className="sticky top-0 z-40 h-14 border-b border-border bg-surface">
               <Container className="flex h-full items-center justify-between gap-2">
-                <div className="flex h-full min-w-0 items-center gap-2">
+                <div className="flex h-full min-w-0 items-center gap-2 md:gap-0">
                   {session?.user && <MobileNav />}
 
                   <Link
                     href="/"
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-md text-base font-semibold tracking-tight whitespace-nowrap text-foreground ${FOCUS_RING_CLASS}`}
+                    className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-md text-base font-semibold tracking-tight whitespace-nowrap text-foreground ${FOCUS_RING_CLASS}`}
                   >
                     <Wallet className="h-5 w-5" aria-hidden="true" />
                     <span>
                       Finance{" "}
-                      <span className="text-accent-ink">Planner</span>
+                      <span className="text-accent">Planner</span>
                     </span>
                   </Link>
 
                   {session?.user && (
                     <nav
                       aria-label={t.nav.mainNavAria}
-                      className="hidden h-full md:ml-6 md:block"
+                      className="hidden h-full md:ml-8 md:block"
                     >
                       <NavLinks />
                     </nav>
                   )}
                 </div>
 
-                <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
+                <div className="flex shrink-0 items-center gap-1 sm:gap-2">
                   <LanguageToggle />
                   <ThemeToggle />
                   {session?.user ? (
@@ -92,12 +112,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
             <Container className="flex flex-1 flex-col py-6">{children}</Container>
 
-            <footer className="mt-6 border-t border-border">
-              <Container className="flex items-center justify-between gap-4 py-6 text-xs text-muted-foreground">
-                <span>Finance Planner</span>
-                <span className="tabular-nums">© {new Date().getFullYear()}</span>
-              </Container>
-            </footer>
+            <SiteFooter footer={t.footer} />
             <Toaster richColors position="top-right" />
           </LocaleProvider>
         </ThemeProvider>

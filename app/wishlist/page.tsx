@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { CurrencyAmount } from "@/components/currency-amount";
 import { prisma } from "@/lib/prisma";
@@ -17,6 +18,15 @@ import { WishlistForm } from "./wishlist-form";
 import { WishlistItems } from "./wishlist-items";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = getDict(locale);
+  return {
+    title: t.meta.wishlistTitle,
+    description: t.meta.wishlistDescription,
+  };
+}
 
 export default async function WishlistPage() {
   const [user, locale] = await Promise.all([requireUser(), getLocale()]);
@@ -60,15 +70,15 @@ export default async function WishlistPage() {
         <p className="mt-1 text-sm text-muted-foreground">
           {t.wishlist.subtitle}
         </p>
-        <p className="mt-0.5 text-xs text-muted-foreground">
+        <p className="mt-1 text-13 text-muted-foreground">
           {t.wishlist.independentNote}
         </p>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
-        {/* Cột trái — Form thêm mục tiêu (sticky trên desktop) */}
+        {/* Form thêm mục tiêu mới */}
         <div className="self-start lg:sticky lg:top-20">
-          <Card className="rounded-2xl border border-border bg-card ring-0 [--card-spacing:--spacing(5)]">
+          <Card className="rounded-xl border border-border bg-surface shadow-card [--card-spacing:--spacing(5)]">
             <CardHeader>
               <CardTitle className="text-base font-semibold text-foreground">
                 {t.wishlist.addCardTitle}
@@ -83,20 +93,20 @@ export default async function WishlistPage() {
           </Card>
         </div>
 
-        {/* Cột phải — Dòng tóm tắt số dư khả dụng + Danh sách mục tiêu */}
+        {/* Số dư khả dụng & Danh sách mục tiêu */}
         <section
           aria-label={t.wishlist.listSectionAria}
           className="min-w-0 space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-border bg-card px-4 py-3 text-13">
-            <div className="flex flex-wrap items-baseline gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-border bg-surface px-4 py-3 text-13 shadow-card sm:px-5">
+            <div className="flex flex-wrap items-baseline gap-2">
               <span className="text-muted-foreground">
                 {t.wishlist.availableBalance}:
               </span>
               <CurrencyAmount
                 amount={balance}
                 symbol="₫"
-                className={`font-semibold ${
+                className={`text-sm font-semibold ${
                   balance < 0 ? EXPENSE_TEXT_CLASS : "text-foreground"
                 }`}
               />
@@ -113,11 +123,11 @@ export default async function WishlistPage() {
 
               {items.length > 0 && (
                 <>
-                  <span aria-hidden="true" className="text-input">
+                  <span aria-hidden="true" className="text-muted-foreground/60">
                     ·
                   </span>
-                  <span className="inline-flex items-center gap-1 font-medium text-accent-ink">
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 font-medium text-income">
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     <span className="tabular-nums">
                       {readyCount}/{items.length}
                     </span>

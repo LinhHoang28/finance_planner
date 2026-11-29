@@ -1,20 +1,21 @@
+// Kiểm tra nhanh cookie phiên đăng nhập cho các trang cần bảo vệ
+import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { getSessionCookie } from "better-auth/cookies";
 
-// Lạc quan: chỉ xem có cookie, không gọi CSDL
 export function proxy(request: NextRequest) {
-    if (!getSessionCookie(request)) {
-        return NextResponse.redirect(
-            new URL("/login", request.url));
-    }
-    return NextResponse.next();
+  const sessionCookie = getSessionCookie(request);
+
+  if (!sessionCookie) {
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("callbackUrl", request.nextUrl.pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  return NextResponse.next();
 }
 
+// Chỉ áp dụng cho các trang yêu cầu đăng nhập; không chặn /, /login hay /api/*
 export const config = {
-    matcher: [
-        "/dashboard/:path*",
-        "/transactions/:path*",
-        "/wishlist/:path*",
-    ],
+  matcher: ["/dashboard/:path*", "/transactions/:path*", "/wishlist/:path*"],
 };

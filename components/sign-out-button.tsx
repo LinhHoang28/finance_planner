@@ -32,7 +32,7 @@ export function SignOutButton() {
       disabled={pending}
       onClick={handleSignOut}
       className={cn(
-        "h-9 w-full cursor-pointer justify-start gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-foreground hover:text-danger",
+        "h-9 w-full cursor-pointer justify-start gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-foreground hover:text-expense",
         FOCUS_RING_CLASS,
       )}
     >

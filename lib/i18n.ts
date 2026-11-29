@@ -7,7 +7,20 @@ export const DICT = {
   vi: {
     meta: {
       title: "Finance Planner",
-      description: "Ứng dụng quản lý chi tiêu cá nhân",
+      description:
+        "Ghi chép thu chi cá nhân, phân tích chi tiêu theo danh mục và theo dõi tiến độ mục tiêu tiết kiệm.",
+      dashboardTitle: "Dashboard",
+      dashboardDescription:
+        "Tổng quan số dư, tổng thu chi, cơ cấu chi tiêu theo danh mục và tiến độ mục tiêu tiết kiệm.",
+      transactionsTitle: "Giao dịch",
+      transactionsDescription:
+        "Ghi nhận, chỉnh sửa và lọc các khoản thu chi cá nhân theo kỳ thời gian, loại giao dịch và danh mục.",
+      wishlistTitle: "Wishlist",
+      wishlistDescription:
+        "Theo dõi danh sách mục tiêu mua sắm và tiến độ tích luỹ theo các mốc 50%, 75% và 100%.",
+      loginTitle: "Đăng nhập",
+      loginDescription:
+        "Đăng nhập hoặc tạo tài khoản Finance Planner để quản lý sổ thu chi và mục tiêu tiết kiệm cá nhân.",
     },
     categories: {
       FOOD: "Ăn uống",
@@ -41,24 +54,32 @@ export const DICT = {
     home: {
       welcomeBack: "Xin chào,",
       badgeGuest: "Sổ thu chi và mục tiêu tiết kiệm cá nhân",
-      heroPrefix: "Theo dõi thu chi hằng ngày với",
+      heroPrefix: "Biết tháng này mình đã tiêu gì, còn dư bao nhiêu.",
       heroDescription:
-        "Ghi lại các khoản thu chi, xem tỉ trọng theo từng danh mục và đối chiếu tiến độ các mục tiêu tiết kiệm với số dư hiện có.",
+        "Ghi lại từng khoản thu chi, xem chi tiêu chia theo danh mục và theo dõi tiến độ tiết kiệm cho những món đồ bạn muốn mua.",
       ctaEnterDashboard: "Vào Dashboard",
+      ctaLogTransaction: "Ghi giao dịch",
       ctaGetStarted: "Đăng nhập / Bắt đầu",
       ctaViewDashboard: "Xem Dashboard",
       featuresAria: "Tính năng chính",
       exploreNow: "Mở trang",
+      preview: {
+        month: "Tháng 11/2026",
+        balanceLabel: "Số dư",
+        incomeLabel: "Thu",
+        expenseLabel: "Chi",
+        caption: "Dữ liệu minh hoạ",
+      },
       features: {
-        dashboardTitle: "Dashboard tổng quan",
+        dashboardTitle: "Tổng quan",
         dashboardDesc:
-          "Tổng hợp số dư, tổng thu, tổng chi, biểu đồ chi tiêu theo danh mục và lịch ghi chú theo ngày.",
-        transactionsTitle: "Sổ giao dịch",
+          "Số dư, tổng thu, tổng chi và chi tiêu theo danh mục của tháng này trong một màn hình.",
+        transactionsTitle: "Giao dịch",
         transactionsDesc:
-          "Ghi nhận khoản thu hoặc chi mới, chỉnh sửa lại khi cần và lọc theo thời gian, loại giao dịch hoặc danh mục.",
+          "Thêm, sửa, xoá khoản thu chi; lọc theo thời gian, loại giao dịch hoặc danh mục.",
         wishlistTitle: "Mục tiêu tiết kiệm",
         wishlistDesc:
-          "Đặt giá dự kiến và mức ưu tiên cho từng mục tiêu, tự động tính phần trăm tích luỹ theo số dư thực tế.",
+          "Đặt giá và mức ưu tiên cho từng món đồ, xem đã tích luỹ được bao nhiêu phần trăm.",
       },
     },
     login: {
@@ -70,9 +91,9 @@ export const DICT = {
       tabSignIn: "Đăng nhập",
       tabSignUp: "Tạo tài khoản",
       fullNameLabel: "Họ tên",
-      fullNamePlaceholder: "Trần Minh Khôi",
+      fullNamePlaceholder: "Đặng Hoàng Linh",
       emailLabel: "Email",
-      emailPlaceholder: "minhkhoi@gmail.com",
+      emailPlaceholder: "linh@phy10615.vn",
       passwordLabel: "Mật khẩu",
       passwordPlaceholder: "Tối thiểu 8 ký tự",
       forgotPassword: "Quên mật khẩu?",
@@ -135,6 +156,9 @@ export const DICT = {
         colCategory: "Danh mục",
         colAmount: "Số tiền",
         colShare: "Tỉ lệ",
+        chartAriaPrefix: "Biểu đồ tròn cơ cấu chi tiêu",
+        topCategoryPrefix: "Chi nhiều nhất:",
+        ofTotalSuffix: "tổng chi",
       },
       calendar: {
         dateLocale: "vi-VN",
@@ -149,6 +173,8 @@ export const DICT = {
         pastTitle: "Đã qua",
         noteTitlePrefix: "Ghi chú:",
         moreTxsSuffix: "giao dịch khác",
+        moreNotesSuffix: "ghi chú khác",
+        moreItemsSuffix: "mục khác",
         noteBoxHeading: "Ghi chú ngày",
         notePrivacyHint: "Chỉ hiển thị trong tài khoản của bạn",
         noteTagAria: "Loại ghi chú",
@@ -170,12 +196,17 @@ export const DICT = {
       listSectionAria: "Danh sách và bộ lọc giao dịch",
       foundPrefix: "Tìm thấy",
       foundSuffix: "giao dịch",
-      incomeShort: "Thu:",
-      expenseShort: "Chi:",
+      incomeShort: "Thu",
+      expenseShort: "Chi",
+      milestoneReached100: "Đã đủ 100% tiền cho mục tiêu",
+      milestoneCrossedPrefix: "Mục tiêu",
+      milestoneCrossedSuffix: "vừa vượt mốc",
       form: {
         typeLabel: "Loại giao dịch",
         typeExpense: "Khoản chi (-)",
         typeIncome: "Khoản thu (+)",
+        segExpense: "Chi",
+        segIncome: "Thu",
         amountLabel: "Số tiền (VND)",
         amountPlaceholder: "Ví dụ: 65000",
         descLabel: "Mô tả",
@@ -205,9 +236,10 @@ export const DICT = {
         confirmDeletePrefix: "Bạn có chắc muốn xoá",
         deletedFallback: "Đã xoá giao dịch",
         deleteFailedFallback: "Không thể xoá giao dịch",
-        emptyTitle: "Không có giao dịch nào phù hợp",
+        emptyTitle: "Chưa có giao dịch nào phù hợp",
         emptyDesc:
-          "Hãy thử đổi bộ lọc Thời gian / Loại / Danh mục ở phía trên hoặc thêm khoản thu chi mới ở khung bên trái.",
+          "Hãy thêm khoản thu chi đầu tiên ở biểu mẫu bên cạnh, hoặc đổi bộ lọc Thời gian · Loại · Danh mục ở phía trên.",
+        addFirstBtn: "Thêm giao dịch đầu tiên",
         editBtn: "Sửa",
         deleteBtn: "Xoá",
         editHeading: "Chỉnh sửa giao dịch",
@@ -223,7 +255,7 @@ export const DICT = {
       subtitle:
         "Lên danh sách khoản dự định mua và theo dõi tiến độ tích luỹ theo các mốc 50% · 75% · 100%.",
       independentNote:
-        "Tiến độ của mỗi mục được tính riêng theo số dư hiện tại.",
+        "Tiến độ mỗi mục được tính riêng theo số dư hiện tại.",
       availableBalance: "Số dư khả dụng",
       balanceHint:
         "Được dùng làm cơ sở tính phần trăm hoàn thành cho từng mục tiêu",
@@ -246,7 +278,7 @@ export const DICT = {
         costPlaceholder: "Ví dụ: 2500000",
         priorityLabel: "Mức ưu tiên",
         saving: "Đang lưu...",
-        submitBtn: "Thêm mục tiêu",
+        submitBtn: "Thêm vào Wishlist",
       },
       items: {
         confirmDeletePrefix: "Bạn có chắc muốn xoá",
@@ -270,11 +302,41 @@ export const DICT = {
         saving: "Đang lưu...",
       },
     },
+    systemPages: {
+      notFoundCode: "404",
+      notFoundTitle: "Không tìm thấy trang",
+      notFoundDesc:
+        "Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi.",
+      errorCode: "Sự cố tải trang",
+      errorTitle: "Đã xảy ra lỗi",
+      errorDesc:
+        "Không thể tải dữ liệu trang này lúc này. Bạn có thể thử lại hoặc quay về Dashboard.",
+      backToDashboard: "Về Dashboard",
+      retryBtn: "Thử lại",
+    },
+    footer: {
+      project: "Finance Planner",
+      leftLine: "Đồ án môn Phát triển ứng dụng web · Đặng Hoàng Linh",
+      copyright: "© 2026",
+    },
   },
   en: {
     meta: {
       title: "Finance Planner",
-      description: "Personal finance & savings planner",
+      description:
+        "Track personal income and expenses, analyze category spending, and monitor savings goals.",
+      dashboardTitle: "Dashboard",
+      dashboardDescription:
+        "Overview of your current balance, income, expenses, category breakdown, and savings goals.",
+      transactionsTitle: "Transactions",
+      transactionsDescription:
+        "Record, edit, and filter personal income and expenses by period, type, and category.",
+      wishlistTitle: "Wishlist",
+      wishlistDescription:
+        "Track planned purchases and savings milestones across 50%, 75%, and 100% targets.",
+      loginTitle: "Sign in",
+      loginDescription:
+        "Sign in or create a Finance Planner account to manage your personal transactions and savings goals.",
     },
     categories: {
       FOOD: "Food & Dining",
@@ -308,24 +370,32 @@ export const DICT = {
     home: {
       welcomeBack: "Hello,",
       badgeGuest: "Personal income, expense, and savings tracker",
-      heroPrefix: "Track daily income and expenses with",
+      heroPrefix: "Know what you spent this month and what's left.",
       heroDescription:
-        "Record income and expenses, review spending by category, and measure your savings goals against your available balance.",
+        "Log every income and expense, see spending by category, and track your savings progress for the things you want to buy.",
       ctaEnterDashboard: "Go to Dashboard",
+      ctaLogTransaction: "Log a transaction",
       ctaGetStarted: "Sign in / Get started",
       ctaViewDashboard: "View Dashboard",
       featuresAria: "Key features",
       exploreNow: "Open",
+      preview: {
+        month: "November 2026",
+        balanceLabel: "Balance",
+        incomeLabel: "Income",
+        expenseLabel: "Expense",
+        caption: "Sample data",
+      },
       features: {
-        dashboardTitle: "Dashboard",
+        dashboardTitle: "Overview",
         dashboardDesc:
-          "View your current balance, total income and expenses, spending by category, and daily notes.",
+          "Balance, total income, total expenses, and this month's spending by category on one screen.",
         transactionsTitle: "Transactions",
         transactionsDesc:
-          "Add income or expense entries, edit existing records, and filter by period, type, or category.",
+          "Add, edit, or delete entries; filter by time range, transaction type, or category.",
         wishlistTitle: "Savings goals",
         wishlistDesc:
-          "Set target amounts and priorities for each goal, with progress calculated from your available balance.",
+          "Set a price and priority for each item and see what percentage you've saved.",
       },
     },
     login: {
@@ -337,9 +407,9 @@ export const DICT = {
       tabSignIn: "Sign in",
       tabSignUp: "Create account",
       fullNameLabel: "Full name",
-      fullNamePlaceholder: "Tran Minh Khoi",
+      fullNamePlaceholder: "Dang Hoang Linh",
       emailLabel: "Email",
-      emailPlaceholder: "minhkhoi@gmail.com",
+      emailPlaceholder: "linh@phy10615.vn",
       passwordLabel: "Password",
       passwordPlaceholder: "At least 8 characters",
       forgotPassword: "Forgot password?",
@@ -402,6 +472,9 @@ export const DICT = {
         colCategory: "Category",
         colAmount: "Amount",
         colShare: "Share",
+        chartAriaPrefix: "Donut chart of spending by category",
+        topCategoryPrefix: "Largest category:",
+        ofTotalSuffix: "of total",
       },
       calendar: {
         dateLocale: "en-US",
@@ -416,6 +489,8 @@ export const DICT = {
         pastTitle: "Passed",
         noteTitlePrefix: "Note:",
         moreTxsSuffix: "more transactions",
+        moreNotesSuffix: "more notes",
+        moreItemsSuffix: "more items",
         noteBoxHeading: "Notes for",
         notePrivacyHint: "Visible only in your account",
         noteTagAria: "Note type",
@@ -437,12 +512,17 @@ export const DICT = {
       listSectionAria: "Transaction filters and list",
       foundPrefix: "Found",
       foundSuffix: "transactions",
-      incomeShort: "Income:",
-      expenseShort: "Expense:",
+      incomeShort: "Income",
+      expenseShort: "Expense",
+      milestoneReached100: "You've reached 100% for goal",
+      milestoneCrossedPrefix: "Goal",
+      milestoneCrossedSuffix: "just crossed",
       form: {
         typeLabel: "Transaction type",
         typeExpense: "Expense (-)",
         typeIncome: "Income (+)",
+        segExpense: "Expense",
+        segIncome: "Income",
         amountLabel: "Amount (VND)",
         amountPlaceholder: "E.g. 65000",
         descLabel: "Description",
@@ -472,9 +552,10 @@ export const DICT = {
         confirmDeletePrefix: "Are you sure you want to delete",
         deletedFallback: "Transaction deleted",
         deleteFailedFallback: "Could not delete transaction",
-        emptyTitle: "No matching transactions",
+        emptyTitle: "No matching transactions yet",
         emptyDesc:
-          "Try adjusting the Time / Type / Category filters above or add a new transaction on the left.",
+          "Add your first income or expense using the form, or adjust the Time · Type · Category filters above.",
+        addFirstBtn: "Add first transaction",
         editBtn: "Edit",
         deleteBtn: "Delete",
         editHeading: "Edit transaction",
@@ -512,7 +593,7 @@ export const DICT = {
         costPlaceholder: "E.g. 2500000",
         priorityLabel: "Priority level",
         saving: "Saving...",
-        submitBtn: "Add goal",
+        submitBtn: "Add to Wishlist",
       },
       items: {
         confirmDeletePrefix: "Are you sure you want to delete",
@@ -535,6 +616,23 @@ export const DICT = {
         saveBtn: "Save",
         saving: "Saving...",
       },
+    },
+    systemPages: {
+      notFoundCode: "404",
+      notFoundTitle: "Page not found",
+      notFoundDesc:
+        "The address you requested does not exist or has been moved.",
+      errorCode: "Page error",
+      errorTitle: "Something went wrong",
+      errorDesc:
+        "Could not load this page right now. You can try again or return to Dashboard.",
+      backToDashboard: "Back to Dashboard",
+      retryBtn: "Try again",
+    },
+    footer: {
+      project: "Finance Planner",
+      leftLine: "Course project · Web Application Development · Đặng Hoàng Linh",
+      copyright: "© 2026",
     },
   },
 } as const;

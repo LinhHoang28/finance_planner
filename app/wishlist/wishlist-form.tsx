@@ -27,7 +27,7 @@ export function WishlistForm() {
 
   return (
     <form action={formAction} className="grid gap-4">
-      <div className="grid gap-1.5">
+      <div className="grid gap-2">
         <label
           htmlFor="wish-name"
           className="text-13 font-medium text-foreground"
@@ -44,25 +44,25 @@ export function WishlistForm() {
         <Err msg={err.name} />
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid gap-2">
         <label
           htmlFor="wish-cost"
           className="text-13 font-medium text-foreground"
         >
           {f.costLabel}
         </label>
-        <div className="relative">
+        <div className="flex items-center gap-2">
           <input
             id="wish-cost"
             name="cost"
             inputMode="numeric"
             placeholder={f.costPlaceholder}
             defaultValue={v.cost}
-            className="h-10 w-full rounded-md pr-8 tabular-nums"
+            className="h-10 min-w-0 flex-1 rounded-md text-right tabular-nums"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-sm text-muted-foreground select-none"
+            className="inline-flex h-10 shrink-0 items-center rounded-md border border-border bg-surface-2 px-3 text-sm font-medium text-muted-foreground select-none"
           >
             ₫
           </span>
@@ -70,7 +70,7 @@ export function WishlistForm() {
         <Err msg={err.cost} />
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid gap-2">
         <label
           htmlFor="wish-priority"
           className="text-13 font-medium text-foreground"
@@ -102,7 +102,7 @@ export function WishlistForm() {
       <Button
         type="submit"
         disabled={pending}
-        className={`mt-1 h-10 w-full cursor-pointer gap-1.5 rounded-lg bg-accent font-medium text-accent-foreground hover:bg-accent-hover ${FOCUS_RING_CLASS}`}
+        className={`h-10 w-full cursor-pointer gap-2 rounded-lg bg-accent font-medium text-accent-foreground hover:bg-accent-hover ${FOCUS_RING_CLASS}`}
       >
         <Plus className="h-4 w-4" aria-hidden="true" />
         <span>{pending ? f.saving : f.submitBtn}</span>
@@ -115,7 +115,7 @@ export function WishlistForm() {
 
 const Err = ({ msg }: { msg?: string[] }) =>
   msg ? (
-    <p role="alert" className="mt-0.5 text-xs font-medium text-danger">
+    <p role="alert" className="mt-1 text-13 text-expense">
       {msg[0]}
     </p>
   ) : null;

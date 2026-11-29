@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { CurrencyAmount } from "@/components/currency-amount";
 import { requireUser } from "@/lib/dal";
@@ -16,6 +17,15 @@ import {
 import { TransactionForm } from "./transaction-form";
 import { TransactionFilters } from "./transaction-filters";
 import { TransactionItems } from "./transaction-items";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = getDict(locale);
+  return {
+    title: t.meta.transactionsTitle,
+    description: t.meta.transactionsDescription,
+  };
+}
 
 export default async function TransactionsPage({
   searchParams,
@@ -69,9 +79,9 @@ export default async function TransactionsPage({
       </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
-        {/* Cột trái — Form thêm giao dịch (sticky trên desktop) */}
+        {/* Form thêm giao dịch */}
         <div className="self-start lg:sticky lg:top-20">
-          <Card className="rounded-2xl border border-border bg-card ring-0 [--card-spacing:--spacing(5)]">
+          <Card className="rounded-xl border border-border bg-surface shadow-card [--card-spacing:--spacing(5)]">
             <CardHeader>
               <CardTitle className="text-base font-semibold text-foreground">
                 {t.transactions.addCardTitle}
@@ -91,41 +101,41 @@ export default async function TransactionsPage({
           aria-label={t.transactions.listSectionAria}
           className="min-w-0 space-y-4"
         >
-          <div className="glass-card space-y-3.5 !p-4 sm:!p-5">
+          <div className="space-y-3 rounded-xl border border-border bg-surface p-4 shadow-card sm:p-5">
             <TransactionFilters {...filter} />
 
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-border pt-3 text-13">
-              <p className="text-muted-foreground">
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border pt-3 text-13 text-muted-foreground">
+              <span>
                 <strong className="font-medium text-foreground tabular-nums">
                   {rows.length}
                 </strong>{" "}
                 {t.transactions.foundSuffix}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2 text-13">
-                <span className="inline-flex items-baseline gap-1 text-muted-foreground">
-                  <span>{t.transactions.incomeShort}</span>
-                  <strong
-                    className={`inline-flex items-baseline font-medium ${INCOME_TEXT_CLASS}`}
-                  >
-                    <span className="tabular-nums">+</span>
-                    <CurrencyAmount amount={filteredIncome} symbol="₫" />
-                  </strong>
-                </span>
-                <span aria-hidden="true" className="text-input">
-                  ·
-                </span>
-                <span className="inline-flex items-baseline gap-1 text-muted-foreground">
-                  <span>{t.transactions.expenseShort}</span>
-                  <strong
-                    className={`inline-flex items-baseline font-medium ${EXPENSE_TEXT_CLASS}`}
-                  >
-                    <span className="tabular-nums">−</span>
-                    <CurrencyAmount amount={filteredExpense} symbol="₫" />
-                  </strong>
-                </span>
-              </div>
-            </div>
+              </span>
+              <span aria-hidden="true" className="text-muted-foreground/60">
+                ·
+              </span>
+              <span className="inline-flex items-baseline gap-1">
+                <span>{t.transactions.incomeShort}</span>
+                <strong
+                  className={`inline-flex items-baseline font-medium ${INCOME_TEXT_CLASS}`}
+                >
+                  <span className="tabular-nums">+</span>
+                  <CurrencyAmount amount={filteredIncome} symbol="₫" />
+                </strong>
+              </span>
+              <span aria-hidden="true" className="text-muted-foreground/60">
+                ·
+              </span>
+              <span className="inline-flex items-baseline gap-1">
+                <span>{t.transactions.expenseShort}</span>
+                <strong
+                  className={`inline-flex items-baseline font-medium ${EXPENSE_TEXT_CLASS}`}
+                >
+                  <span className="tabular-nums">−</span>
+                  <CurrencyAmount amount={filteredExpense} symbol="₫" />
+                </strong>
+              </span>
+            </p>
           </div>
 
           <TransactionItems rows={items} />

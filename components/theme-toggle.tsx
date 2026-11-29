@@ -19,7 +19,7 @@ export function ThemeToggle() {
       aria-label={t.nav.toggleTheme}
       onClick={() => setTheme(dark ? "light" : "dark")}
       className={cn(
-        "h-9 w-9 shrink-0 cursor-pointer rounded-md border-0 bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted",
+        "h-9 w-9 shrink-0 cursor-pointer rounded-md border-0 bg-transparent text-muted-foreground hover:bg-transparent hover:text-foreground",
         FOCUS_RING_CLASS,
       )}
     >

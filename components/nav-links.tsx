@@ -3,13 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
-import { FOCUS_RING_INSET_CLASS } from "@/lib/ui-labels";
+import { FOCUS_RING_CLASS } from "@/lib/ui-labels";
 import { cn } from "@/lib/utils";
 
-/**
- * variant "bar": menu ngang trên navbar, mục đang chọn có gạch chân 2px accent sát mép dưới.
- * variant "drawer": danh sách dọc trong ngăn kéo mobile.
- */
 export function NavLinks({
   className,
   variant = "bar",
@@ -32,13 +28,40 @@ export function NavLinks({
   return (
     <div
       className={cn(
-        isBar ? "flex h-full items-stretch gap-6" : "flex flex-col",
+        isBar ? "flex h-full items-stretch gap-6" : "flex flex-col gap-1 px-2",
         className,
       )}
     >
       {navItems.map(({ href, label }) => {
         const isActive =
           pathname === href || pathname.startsWith(`${href}/`);
+
+        if (isBar) {
+          return (
+            <div key={href} className="relative flex h-full items-center">
+              <Link
+                href={href}
+                aria-current={isActive ? "page" : undefined}
+                onClick={onNavigate}
+                className={cn(
+                  "inline-flex h-9 items-center rounded-md px-1 text-sm whitespace-nowrap transition-colors duration-150",
+                  FOCUS_RING_CLASS,
+                  isActive
+                    ? "font-semibold text-foreground"
+                    : "font-medium text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {label}
+              </Link>
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-1 -bottom-px h-0.5 bg-accent"
+                />
+              )}
+            </div>
+          );
+        }
 
         return (
           <Link
@@ -47,18 +70,11 @@ export function NavLinks({
             aria-current={isActive ? "page" : undefined}
             onClick={onNavigate}
             className={cn(
-              "text-sm whitespace-nowrap transition-colors",
-              FOCUS_RING_INSET_CLASS,
-              isBar
-                ? "relative -mx-1 inline-flex items-center rounded-sm px-1"
-                : "border-l-2 px-4 py-3",
-              isBar &&
-                isActive &&
-                "after:absolute after:inset-x-1 after:-bottom-px after:h-0.5 after:bg-accent dark:after:bg-accent-ink",
-              !isBar && (isActive ? "border-accent dark:border-accent-ink" : "border-transparent"),
+              "inline-flex min-h-10 items-center rounded-md border-l-2 px-3 py-2 text-sm whitespace-nowrap transition-colors duration-150",
+              FOCUS_RING_CLASS,
               isActive
-                ? "font-semibold text-foreground"
-                : "font-medium text-muted-foreground hover:text-foreground",
+                ? "border-accent font-semibold text-foreground"
+                : "border-transparent font-medium text-muted-foreground hover:text-foreground",
             )}
           >
             {label}

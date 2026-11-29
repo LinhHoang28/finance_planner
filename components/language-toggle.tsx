@@ -20,7 +20,7 @@ export function LanguageToggle() {
   }
 
   const optionClass = (active: boolean) =>
-    `inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-2 text-xs transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50 sm:px-2.5 ${FOCUS_RING_CLASS} ${
+    `inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-2 text-xs transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 ${FOCUS_RING_CLASS} ${
       active
         ? "font-semibold text-foreground"
         : "font-medium text-muted-foreground hover:text-foreground"
@@ -42,7 +42,7 @@ export function LanguageToggle() {
       >
         VI
       </button>
-      <span aria-hidden="true" className="text-xs text-input select-none">
+      <span aria-hidden="true" className="text-xs text-muted-foreground/60 select-none">
         |
       </span>
       <button

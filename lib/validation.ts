@@ -23,11 +23,18 @@ export const transactionSchema = z.object({
 type Field = keyof z.infer<typeof transactionSchema>;
 type Values = Partial<Record<Field, string>>;
 
+export type MilestoneHit = {
+  itemId: string;
+  itemName: string;
+  milestone: number;
+};
+
 export type FormState = {
   ok?: boolean;
   message?: string;
   errors?: Partial<Record<Field, string[]>>;
   values?: Values;
+  milestones?: MilestoneHit[];
 };
 
 export function readValues(data: FormData): Values {

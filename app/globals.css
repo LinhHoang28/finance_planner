@@ -1,167 +1,109 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* =========================================================================
-   1) TOKEN GIÁ TRỊ CỐ ĐỊNH (không tham chiếu biến khác)
-   Tailwind v4 cấu hình bằng CSS nên đây là chỗ thay cho tailwind.config.
-   ========================================================================= */
+/* Cấu hình theme Tailwind v4 */
 @theme {
-  /* --- Cỡ chữ: 12 / 13 / 14 / 16 / 20 / 28 / 40 (hero tối đa 44) --- */
-  --text-xs: 0.75rem; /* 12 */
+  --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
-  --text-13: 0.8125rem; /* 13 — dùng qua class text-13 */
+  --text-13: 0.8125rem;
   --text-13--line-height: 1.5;
-  --text-sm: 0.875rem; /* 14 — nội dung chính */
+  --text-sm: 0.875rem;
   --text-sm--line-height: 1.6;
-  --text-base: 1rem; /* 16 */
+  --text-base: 1rem;
   --text-base--line-height: 1.5;
-  --text-lg: 1.25rem; /* 20 (không dùng bậc 18) */
+  --text-lg: 1.25rem;
   --text-lg--line-height: 1.4;
-  --text-xl: 1.25rem; /* 20 */
+  --text-xl: 1.25rem;
   --text-xl--line-height: 1.4;
-  --text-2xl: 1.75rem; /* 28 */
+  --text-2xl: 1.75rem;
   --text-2xl--line-height: 1.2;
-  --text-3xl: 1.75rem; /* 28 */
+  --text-3xl: 1.75rem;
   --text-3xl--line-height: 1.2;
-  --text-4xl: 2.5rem; /* 40 */
-  --text-4xl--line-height: 1.15;
-  --text-5xl: 2.5rem; /* 40 */
-  --text-5xl--line-height: 1.15;
-  --text-6xl: 2.75rem; /* 44 — trần của hero */
-  --text-6xl--line-height: 1.15;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.2;
+  --text-5xl: 2.5rem;
+  --text-5xl--line-height: 1.2;
+  --text-6xl: 2.75rem;
+  --text-6xl--line-height: 1.2;
   --text-7xl: 2.75rem;
-  --text-7xl--line-height: 1.15;
+  --text-7xl--line-height: 1.2;
   --text-8xl: 2.75rem;
-  --text-8xl--line-height: 1.15;
+  --text-8xl--line-height: 1.2;
   --text-9xl: 2.75rem;
-  --text-9xl--line-height: 1.15;
+  --text-9xl--line-height: 1.2;
 
-  /* --- Độ đậm: 400 nội dung / 500 nhãn / 600 tiêu đề; không dùng 700+ --- */
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 600;
   --font-weight-extrabold: 600;
   --font-weight-black: 600;
 
-  --tracking-tight: -0.02em;
+  --tracking-tight: -0.015em;
 
-  /* --- Bo góc: 6 (input, chip) / 8 (nút) / 12 (card) --- */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-xl: 8px;
-  --radius-2xl: 12px;
-  --radius-3xl: 12px;
-  --radius-4xl: 12px;
+  --radius-xl: 12px;
 
-  /* --- Bóng: không bóng lớn; tối đa 1 lớp rất nhẹ --- */
-  --shadow-2xs: 0 0 #0000;
-  --shadow-xs: 0 0 #0000;
-  --shadow-sm: 0 1px 2px 0 rgb(28 25 23 / 0.05);
-  --shadow-md: 0 1px 2px 0 rgb(28 25 23 / 0.05);
-  --shadow-lg: 0 1px 2px 0 rgb(28 25 23 / 0.05);
-  --shadow-xl: 0 1px 2px 0 rgb(28 25 23 / 0.05);
-  --shadow-2xl: 0 1px 2px 0 rgb(28 25 23 / 0.05);
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --shadow-lg: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --shadow-xl: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  --shadow-2xl: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
 
-  /* --- Khoảng cách giữa các section lớn: 48 / 64 (class: gap-section, py-section-lg ...) --- */
   --spacing-section: 3rem;
   --spacing-section-lg: 4rem;
 
-  /*
-   * Bảng màu trung tính + nhấn. Các class có sẵn trong code (slate-*, zinc-*,
-   * emerald-*, rose-*) được trỏ về tông mới, nhờ vậy toàn bộ giao diện đổi màu
-   * mà không phải sửa từng component. Sẽ dọn dần khi sửa từng module.
-   */
-
-  /* slate-* → xám trung tính ngả ấm (nền sáng #FAFAF9, viền #E7E5E4) */
-  --color-slate-50: #fafaf9;
-  --color-slate-100: #f5f5f4;
-  --color-slate-200: #e7e5e4;
-  --color-slate-300: #d6d3d1;
-  --color-slate-400: #a8a29e;
-  --color-slate-500: #6f6a64;
-  --color-slate-600: #57534e;
-  --color-slate-700: #44403c;
-  --color-slate-800: #292524;
-  --color-slate-900: #1c1917;
-  --color-slate-950: #0c0a09;
-
-  /* zinc-* → xám ngả xanh lá đậm cho dark mode (nền #0F1412, card #161C19, viền #26302B) */
-  --color-zinc-50: #f2f5f3;
-  --color-zinc-100: #e7ece9;
-  --color-zinc-200: #d3dad6;
-  --color-zinc-300: #b9c2bd;
-  --color-zinc-400: #98a39d;
-  --color-zinc-500: #6b7771;
-  --color-zinc-600: #54605a;
-  --color-zinc-700: #3a4640;
-  --color-zinc-800: #26302b;
-  --color-zinc-900: #161c19;
-  --color-zinc-950: #0f1412;
-
-  /* emerald-* → màu nhấn duy nhất #1F7A4D (hover #196640) */
-  --color-emerald-50: #eef7f1;
-  --color-emerald-100: #d6ebdf;
-  --color-emerald-200: #b0d8c2;
-  --color-emerald-300: #7fbf9c;
-  --color-emerald-400: #4db584; /* chữ nhấn trên nền tối */
-  --color-emerald-500: #278a58; /* hover trên nền tối */
-  --color-emerald-600: #1f7a4d; /* nút / nhấn chính */
-  --color-emerald-700: #196640; /* hover + chữ nhấn trên nền sáng */
-  --color-emerald-800: #14523a;
-  --color-emerald-900: #0f3d2b;
-  --color-emerald-950: #08261b;
-
-  /* rose-* → đỏ gạch cho khoản chi / xoá (thay hồng đỏ chói) */
-  --color-rose-50: #fef3f2;
-  --color-rose-100: #fee4e2;
-  --color-rose-200: #fecdca;
-  --color-rose-300: #f5a58d;
-  --color-rose-400: #f08a6e; /* chữ chi trên nền tối */
-  --color-rose-500: #b42318;
-  --color-rose-600: #b42318;
-  --color-rose-700: #b42318; /* chữ chi trên nền sáng */
-  --color-rose-800: #912018;
-  --color-rose-900: #7a271a;
-  --color-rose-950: #55160c;
+  --default-transition-duration: 140ms;
 }
 
-/* =========================================================================
-   2) ÁNH XẠ TOKEN → TIỆN ÍCH TAILWIND (tham chiếu biến CSS nên dùng inline)
-   ========================================================================= */
+/* Map biến màu CSS vào Tailwind */
 @theme inline {
-  /* Một họ chữ sans duy nhất. font-mono cũng trỏ về sans để số tiền không còn monospace. */
   --font-sans: var(--font-sans-ui), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-sans-ui), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: var(--font-sans-ui), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  /* Hệ token màu chính */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-fg);
+  --color-accent-ink: var(--accent);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-warning: var(--warning);
+  --shadow-card: var(--shadow-card);
+
+  /* Alias tương thích shadcn/ui & các component hiện có */
   --color-background: var(--bg);
   --color-foreground: var(--text);
-  --color-surface: var(--surface);
   --color-card: var(--surface);
   --color-card-foreground: var(--text);
   --color-popover: var(--surface);
   --color-popover-foreground: var(--text);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--accent);
-  --color-muted: var(--subtle);
+  --color-muted: var(--surface-2);
   --color-muted-foreground: var(--muted);
-  --color-secondary: var(--subtle);
+  --color-secondary: var(--surface-2);
   --color-secondary-foreground: var(--text);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-foreground: var(--accent-fg);
   --color-primary: var(--accent);
   --color-primary-foreground: var(--accent-fg);
-  --color-danger: var(--danger);
-  --color-destructive: var(--danger);
+  --color-input: var(--input);
+  --color-ring: var(--accent);
+  --color-danger: var(--expense);
+  --color-destructive: var(--expense);
 
+  /* Màu danh mục biểu đồ */
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -179,52 +121,45 @@
   --color-sidebar-ring: var(--accent);
   --color-sidebar-border: var(--border);
   --color-sidebar-accent-foreground: var(--text);
-  --color-sidebar-accent: var(--subtle);
+  --color-sidebar-accent: var(--surface-2);
   --color-sidebar-primary-foreground: var(--accent-fg);
   --color-sidebar-primary: var(--accent);
   --color-sidebar-foreground: var(--text);
   --color-sidebar: var(--surface);
 }
 
-/* =========================================================================
-   3) BASE
-   ========================================================================= */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
   html {
+    background-color: var(--bg);
     color-scheme: light;
   }
 
   html.dark {
+    background-color: var(--bg);
     color-scheme: dark;
   }
 
   body {
-    font-size: 0.875rem; /* 14px — nội dung chính */
+    font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
   }
 
-  /* Tiêu đề: 600, giãn chữ -0.02em, dòng 1.15–1.2 (đủ chỗ cho dấu ẫ, ộ, ữ, ừ...) */
   h1,
   h2,
   h3,
   h4 {
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     line-height: 1.2;
     text-wrap: balance;
   }
 
-  h1 {
-    line-height: 1.15;
-  }
-
-  /* Đoạn văn: dòng 1.6, màu slate-600 (không dùng xám quá nhạt) */
   p {
     line-height: 1.6;
   }
@@ -233,11 +168,18 @@
     font-weight: 500;
   }
 
-  /* Chỉ style phần tử HTML thuần; bỏ qua component shadcn (có data-slot) */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
+  .truncate {
+    line-height: 1.5;
+  }
+
   input:not([data-slot]),
   select:not([data-slot]),
   textarea:not([data-slot]) {
-    @apply rounded-md border border-input bg-surface px-3 py-2 text-sm text-foreground transition-colors placeholder:text-slate-500 hover:border-slate-400 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:placeholder:text-zinc-400 dark:hover:border-zinc-600 dark:focus-visible:border-accent-ink dark:focus-visible:ring-accent-ink;
+    @apply rounded-md border border-input bg-surface px-3 py-2 text-sm text-foreground transition-colors duration-150 placeholder:text-muted-foreground hover:border-muted-foreground/45 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   select:not([data-slot]) option {
@@ -245,28 +187,56 @@
   }
 
   button:not([data-slot]) {
-    @apply cursor-pointer rounded-lg border border-input bg-surface px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:border-accent-ink dark:focus-visible:ring-accent-ink;
+    @apply cursor-pointer rounded-lg border border-input bg-surface px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-2 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
   }
 }
 
-/* Thẻ bề mặt: viền 1px, không bóng, bo 12px (giữ tên .glass-card để tương thích các trang hiện có) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .glass-card {
-  @apply rounded-2xl border border-border bg-card p-6;
+  @apply rounded-xl border border-border bg-surface p-6;
 }
 
-/* Chữ số thẳng cột: dùng chung cho mọi số tiền, phần trăm, cột số liệu */
-.tabular-nums {
-  font-variant-numeric: tabular-nums lining-nums;
-  font-feature-settings: "tnum" 1, "lnum" 1;
+@keyframes skeleton-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
 }
 
-/* Giữ tên class cũ; không còn monospace — cùng họ sans, chỉ bật tabular-nums */
+.skeleton {
+  background-color: var(--surface-2);
+  animation: skeleton-breathe 1.5s ease-in-out infinite;
+}
+
+input[type="date"].custom-date-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 2.5rem;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tabular-nums,
 .font-numeric {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
-/* Ký hiệu "đ" / "₫": nhỏ hơn số, giữ độ đậm màu đủ chuẩn tương phản AA */
 .vnd-symbol {
   display: inline-block;
   margin-left: 0.16em;
@@ -276,41 +246,44 @@
   opacity: 0.88;
 }
 
-/* =========================================================================
-   4) BIẾN NGỮ NGHĨA (sáng / tối)
-   --bg --surface --border --text --muted --accent --danger
-   ========================================================================= */
+/* Biến màu giao diện Sáng / Tối */
 :root {
-  --bg: #fafaf9;
+  --bg: #f2f4f7;
   --surface: #ffffff;
-  --subtle: #f5f5f4; /* nền phụ: hover, chip, vùng lõm */
-  --border: #e7e5e4;
-  --input: #d6d3d1; /* viền ô nhập, đậm hơn viền card để thấy rõ */
-  --text: #1c1917;
-  --muted: #57534e; /* chữ phụ: đạt tương phản AA trên #FAFAF9 */
-  --accent: #1f7a4d;
-  --accent-hover: #196640;
-  --accent-ink: #196640; /* chữ nhấn trên nền sáng */
-  --accent-fg: #ffffff;
-  --danger: #b42318;
+  --surface-2: #f8f9fb;
+  --border: #e1e5eb;
+  --input: #cbd2dc;
+  --text: #151a23;
+  --muted: #4b5563;
 
-  /* Alias cho code đang dùng var(--card), var(--secondary), var(--foreground)... */
+  --accent: #1e4fa3;
+  --accent-2: #b7791f;
+  --accent-hover: #173f85;
+  --accent-soft: #e8eef9;
+  --accent-fg: #ffffff;
+
+  --income: #1f7a4d;
+  --expense: #b42318;
+  --warning: #92400e;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05);
+
+  /* Alias tương thích var(--card), var(--secondary), var(--foreground) */
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--surface);
-  --secondary: var(--subtle);
+  --secondary: var(--surface-2);
 
   --radius: 0.5rem;
 
-  /* Màu danh mục (biểu đồ, badge) — giữ nguyên */
-  --cat-bills: #c58b2a;
-  --cat-food: #cf6346;
-  --cat-investment: #238b82;
-  --cat-shopping: #b7567d;
-  --cat-transport: #3a74b2;
-  --cat-entertainment: #715fb5;
+  --cat-bills: #b88328;
+  --cat-food: #c86246;
+  --cat-investment: #287d78;
+  --cat-shopping: #ad5879;
+  --cat-transport: #3b7a9e;
+  --cat-entertainment: #7462ad;
   --cat-other: #667588;
-  --cat-salary: #1e8a65;
+  --cat-salary: var(--cat-investment);
 
   --chart-1: var(--cat-bills);
   --chart-2: var(--cat-food);
@@ -320,25 +293,32 @@
 }
 
 .dark {
-  --bg: #0f1412;
-  --surface: #161c19;
-  --subtle: #1c2420;
-  --border: #26302b;
-  --input: #3a4640;
-  --text: #e7ece9;
-  --muted: #98a39d;
-  --accent: #1f7a4d;
-  --accent-hover: #278a58;
-  --accent-ink: #4db584; /* chữ nhấn trên nền tối */
-  --accent-fg: #ffffff;
-  --danger: #f08a6e;
+  --bg: #0b0f14;
+  --surface: #151a21;
+  --surface-2: #1b212a;
+  --border: #2a323d;
+  --input: #36404e;
+  --text: #e7e9ec;
+  --muted: #9aa3af;
 
-  --cat-bills: #dfa648;
-  --cat-food: #e27d60;
-  --cat-investment: #43b0a6;
-  --cat-shopping: #d2749a;
-  --cat-transport: #5c94cf;
-  --cat-entertainment: #9080cf;
-  --cat-other: #8c9bae;
-  --cat-salary: #3ab289;
+  --accent: #6c9bf0;
+  --accent-2: #e0a458;
+  --accent-hover: #8db1f4;
+  --accent-soft: #1a2640;
+  --accent-fg: #0e1116;
+
+  --income: #4cb27f;
+  --expense: #f0877d;
+  --warning: #e0a458;
+
+  --shadow-card: none;
+
+  --cat-bills: #dba84e;
+  --cat-food: #e08268;
+  --cat-investment: #52b3ad;
+  --cat-shopping: #ce7c9c;
+  --cat-transport: #67a6c9;
+  --cat-entertainment: #9888cc;
+  --cat-other: #8e9cae;
+  --cat-salary: var(--cat-investment);
 }

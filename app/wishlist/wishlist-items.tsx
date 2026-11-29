@@ -20,7 +20,6 @@ import { CurrencyAmount } from "@/components/currency-amount";
 import { MILESTONES, wishlistProgress } from "@/lib/finance";
 import { FOCUS_RING_CLASS, getPriorityMeta } from "@/lib/ui-labels";
 import { useLocale } from "@/components/locale-provider";
-import { Button } from "@/components/ui/button";
 import { deleteWishlistItem, updateWishlistItem } from "./actions";
 
 export type WishlistItemData = {
@@ -32,16 +31,10 @@ export type WishlistItemData = {
 
 const PRIORITY_ORDER: Priority[] = ["HIGH", "MEDIUM", "LOW"];
 
-const PRIORITY_RANK: Record<Priority, number> = {
-  HIGH: 0,
-  MEDIUM: 1,
-  LOW: 2,
-};
-
-const MILESTONE_POSITION_CLASS: Record<(typeof MILESTONES)[number], string> = {
-  50: "left-1/2 -translate-x-1/2",
-  75: "left-3/4 -translate-x-1/2",
-  100: "right-0",
+const MILESTONE_WRAPPER_CLASS: Record<(typeof MILESTONES)[number], string> = {
+  50: "left-1/2 -translate-x-1/2 items-center",
+  75: "left-3/4 -translate-x-1/2 items-center",
+  100: "right-0 items-end",
 };
 
 export function WishlistItems({
@@ -59,8 +52,6 @@ export function WishlistItems({
     (current, deletedId: string) => current.filter((r) => r.id !== deletedId),
   );
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [sortMode, setSortMode] = useState<"newest" | "priority">("newest");
-  const [fundedCollapsed, setFundedCollapsed] = useState(false);
   const [, startTransition] = useTransition();
 
   function handleDelete(id: string, name: string) {
@@ -80,14 +71,14 @@ export function WishlistItems({
 
   if (optimisticRows.length === 0) {
     return (
-      <div className="glass-card flex flex-col items-center justify-center py-12 text-center">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-muted-foreground">
-          <Sparkles className="h-5 w-5" aria-hidden="true" />
+      <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-surface px-6 py-12 text-center shadow-card">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
+          <Sparkles className="h-[18px] w-[18px]" aria-hidden="true" />
         </span>
         <p className="mt-3 text-sm font-medium text-foreground">
           {labels.emptyTitle}
         </p>
-        <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+        <p className="mt-1 max-w-sm text-13 text-muted-foreground">
           {labels.emptyDesc}
         </p>
       </div>
@@ -96,243 +87,155 @@ export function WishlistItems({
 
   const effectiveBalance = Math.max(0, balance);
 
-  const sortedRows =
-    sortMode === "priority"
-      ? [...optimisticRows].sort(
-          (a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority],
-        )
-      : optimisticRows;
-
-  const activeRows = sortedRows.filter(
-    (item) => wishlistProgress(balance, item.cost) < 100,
-  );
-  const fundedRows = sortedRows.filter(
-    (item) => wishlistProgress(balance, item.cost) >= 100,
-  );
-
-  const sortBtnClass = (active: boolean) =>
-    `inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-3 text-13 transition-colors ${FOCUS_RING_CLASS} ${
-      active
-        ? "bg-muted font-medium text-foreground"
-        : "font-medium text-muted-foreground hover:text-foreground"
-    }`;
-
-  function renderItem(item: WishlistItemData) {
-    const progress = wishlistProgress(balance, item.cost);
-    const priorityMeta = getPriorityMeta(item.priority);
-    const reached = progress >= 100;
-    const remaining = Math.max(0, item.cost - effectiveBalance);
-
-    return (
-      <li
-        key={item.id}
-        className="group/wish rounded-2xl border border-border bg-card p-4 transition-colors hover:border-input"
-      >
-        {editingId === item.id ? (
-          <EditWishlistRow item={item} onClose={() => setEditingId(null)} />
-        ) : (
-          <div className="space-y-2.5">
-            {/* Hàng 1: Tên (16px, 600) + chấm màu ưu tiên | Sửa / Xoá */}
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-                <h2
-                  className="truncate text-base font-semibold text-foreground"
-                  title={item.name}
-                >
-                  {item.name}
-                </h2>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-                  <span
-                    aria-hidden="true"
-                    className={`h-2 w-2 rounded-full ${priorityMeta.dotClass}`}
-                  />
-                  <span>{t.priorities[item.priority]}</span>
-                </span>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-1">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setEditingId(item.id)}
-                  className={`h-9 cursor-pointer gap-1 rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground ${FOCUS_RING_CLASS}`}
-                >
-                  <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{labels.editBtn}</span>
-                </Button>
-
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => handleDelete(item.id, item.name)}
-                  className={`h-9 cursor-pointer gap-1 rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:bg-danger/10 hover:text-danger ${FOCUS_RING_CLASS}`}
-                >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{labels.deleteBtn}</span>
-                </Button>
-              </div>
-            </div>
-
-            {/* Hàng 2: Giá mục tiêu và Còn thiếu nằm cùng một hàng */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-13">
-              <div className="text-muted-foreground">
-                {labels.targetCost}{" "}
-                <strong className="font-medium text-foreground">
-                  <CurrencyAmount amount={item.cost} symbol="₫" />
-                </strong>
-              </div>
-
-              {!reached && (
-                <div className="text-muted-foreground">
-                  {labels.remainingShort}{" "}
-                  <strong className="font-medium text-foreground">
-                    <CurrencyAmount amount={remaining} symbol="₫" />
-                  </strong>
-                </div>
-              )}
-            </div>
-
-            {/* Hàng 3: Thanh tiến độ mảnh 6px một màu accent + mốc 50/75/100% */}
-            <div className="space-y-1.5 pt-0.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-muted-foreground">
-                  {labels.savingProgress}
-                </span>
-
-                <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  {reached && (
-                    <span className="inline-flex items-center gap-1 font-medium text-accent-ink">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{labels.enoughMoney}</span>
-                      <span aria-hidden="true">·</span>
-                    </span>
-                  )}
-                  <span className="font-medium text-foreground">
-                    {progress}%
-                  </span>
-                </span>
-              </div>
-
-              <div
-                role="progressbar"
-                aria-valuenow={progress}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`${labels.progressAriaPrefix} ${item.name}`}
-                className="relative h-1.5 w-full overflow-hidden rounded-[3px] bg-border"
-              >
-                <div
-                  className="h-full rounded-[3px] bg-accent transition-all duration-300 dark:bg-accent-ink"
-                  style={{ width: `${progress}%` }}
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-surface/80"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-surface/80"
-                />
-              </div>
-
-              <div className="relative h-3.5 w-full text-[11px] leading-none text-muted-foreground tabular-nums select-none">
-                <span className="absolute top-0 left-0">0%</span>
-                {MILESTONES.map((m) => (
-                  <span
-                    key={m}
-                    className={`absolute top-0 ${MILESTONE_POSITION_CLASS[m]} ${
-                      progress >= m ? "font-medium text-accent-ink" : ""
-                    }`}
-                  >
-                    {m}%
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </li>
-    );
-  }
-
   return (
-    <div className="space-y-4">
-      {optimisticRows.length > 1 && (
-        <div className="flex items-center justify-end">
-          <div
-            role="group"
-            aria-label={t.wishlist.sortAria}
-            className="inline-flex rounded-lg border border-border bg-card p-0.5"
+    <ul className="grid gap-3">
+      {optimisticRows.map((item) => {
+        const progress = wishlistProgress(balance, item.cost);
+        const priorityMeta = getPriorityMeta(item.priority);
+        const reached = progress >= 100;
+        const remaining = Math.max(0, item.cost - effectiveBalance);
+
+        return (
+          <li
+            key={item.id}
+            className="rounded-xl border border-border bg-surface p-4 shadow-card transition-colors duration-150 sm:px-5"
           >
-            <button
-              type="button"
-              data-slot="wishlist-sort"
-              aria-pressed={sortMode === "newest"}
-              onClick={() => setSortMode("newest")}
-              className={sortBtnClass(sortMode === "newest")}
-            >
-              {t.wishlist.sortNewest}
-            </button>
-            <button
-              type="button"
-              data-slot="wishlist-sort"
-              aria-pressed={sortMode === "priority"}
-              onClick={() => setSortMode("priority")}
-              className={sortBtnClass(sortMode === "priority")}
-            >
-              {t.wishlist.sortPriority}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {activeRows.length > 0 && (
-        <ul className="grid gap-3">{activeRows.map(renderItem)}</ul>
-      )}
-
-      {fundedRows.length > 0 && (
-        <div className="space-y-3">
-          <button
-            type="button"
-            data-slot="funded-toggle"
-            aria-expanded={!fundedCollapsed}
-            onClick={() => setFundedCollapsed((prev) => !prev)}
-            className={`flex min-h-10 w-full cursor-pointer items-center justify-between rounded-lg border border-border bg-muted/50 px-3.5 py-2 text-13 font-medium text-muted-foreground transition-colors hover:text-foreground ${FOCUS_RING_CLASS}`}
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2
-                className="h-4 w-4 text-accent-ink"
-                aria-hidden="true"
+            {editingId === item.id ? (
+              <EditWishlistRow
+                item={item}
+                onClose={() => setEditingId(null)}
               />
-              <span className="text-foreground">
-                {t.wishlist.fundedGroupTitle}
-              </span>
-              <span className="tabular-nums">({fundedRows.length})</span>
-            </span>
+            ) : (
+              <div className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                    <h2
+                      className="truncate text-base font-semibold text-foreground"
+                      title={item.name}
+                    >
+                      {item.name}
+                    </h2>
+                    <span className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-muted-foreground">
+                      <span
+                        aria-hidden="true"
+                        className={`h-2 w-2 rounded-full ${priorityMeta.dotClass}`}
+                      />
+                      <span>{t.priorities[item.priority]}</span>
+                    </span>
+                  </div>
 
-            <span className="inline-flex items-center gap-1 text-xs">
-              <span>
-                {fundedCollapsed
-                  ? t.wishlist.expandBtn
-                  : t.wishlist.collapseBtn}
-              </span>
-              <ChevronDown
-                aria-hidden="true"
-                className={`h-4 w-4 transition-transform ${
-                  fundedCollapsed ? "-rotate-90" : ""
-                }`}
-              />
-            </span>
-          </button>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      data-slot="wish-action"
+                      onClick={() => setEditingId(item.id)}
+                      className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface-2 ${FOCUS_RING_CLASS}`}
+                    >
+                      <Pencil
+                        className="h-4 w-4 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <span>{labels.editBtn}</span>
+                    </button>
 
-          {!fundedCollapsed && (
-            <ul className="grid gap-3">{fundedRows.map(renderItem)}</ul>
-          )}
-        </div>
-      )}
-    </div>
+                    <button
+                      type="button"
+                      data-slot="wish-action"
+                      onClick={() => handleDelete(item.id, item.name)}
+                      className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-expense transition-colors duration-150 hover:border-expense/40 hover:bg-expense/10 ${FOCUS_RING_CLASS}`}
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      <span>{labels.deleteBtn}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-13">
+                  <div className="text-muted-foreground">
+                    {labels.targetCost}{" "}
+                    <strong className="font-medium text-foreground tabular-nums">
+                      <CurrencyAmount amount={item.cost} symbol="₫" />
+                    </strong>
+                  </div>
+
+                  <div className="text-right text-muted-foreground">
+                    {labels.remainingShort}{" "}
+                    <strong className="font-medium text-foreground tabular-nums">
+                      <CurrencyAmount
+                        amount={remaining}
+                        symbol="₫"
+                        className="justify-end"
+                      />
+                    </strong>
+                  </div>
+                </div>
+
+                {/* Thanh tiến độ và các mốc 50% / 75% / 100% */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">
+                      {labels.savingProgress}
+                    </span>
+
+                    <span className="inline-flex items-center gap-2 tabular-nums">
+                      {reached && (
+                        <span className="inline-flex items-center gap-1 font-medium text-income">
+                          <CheckCircle2
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                          />
+                          <span>{labels.enoughMoney}</span>
+                        </span>
+                      )}
+                      <span className="font-semibold text-foreground">
+                        {progress}%
+                      </span>
+                    </span>
+                  </div>
+
+                  <div
+                    role="progressbar"
+                    aria-valuenow={progress}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${labels.progressAriaPrefix} ${item.name}`}
+                    className="relative h-1.5 w-full overflow-hidden rounded-[3px] bg-border"
+                  >
+                    <div
+                      className="h-full rounded-[3px] bg-accent transition-colors duration-150"
+                      style={{ width: `${progress}%` }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-surface/80"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-surface/80"
+                    />
+                  </div>
+
+                  <div
+                    aria-hidden="true"
+                    className="relative h-5 w-full text-[11px] leading-none text-muted-foreground tabular-nums select-none"
+                  >
+                    {MILESTONES.map((m) => (
+                      <span
+                        key={m}
+                        className={`absolute top-0 flex flex-col gap-1 ${MILESTONE_WRAPPER_CLASS[m]}`}
+                      >
+                        <span className="h-1.5 w-px bg-input" />
+                        <span>{m}%</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -359,7 +262,7 @@ function EditWishlistRow({
   }, [state, onClose, labels.updatedFallback]);
 
   return (
-    <form action={formAction} className="grid gap-3.5">
+    <form action={formAction} className="grid gap-4">
       <input type="hidden" name="id" value={item.id} />
 
       <div className="flex items-center justify-between border-b border-border pb-2">
@@ -368,7 +271,7 @@ function EditWishlistRow({
         </span>
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid gap-2">
         <label
           htmlFor={`edit-wish-name-${item.id}`}
           className="text-13 font-medium text-foreground"
@@ -385,26 +288,26 @@ function EditWishlistRow({
         <Err msg={err.name} />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="grid gap-1.5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid gap-2">
           <label
             htmlFor={`edit-wish-cost-${item.id}`}
             className="text-13 font-medium text-foreground"
           >
             {f.costLabel}
           </label>
-          <div className="relative">
+          <div className="flex items-center gap-2">
             <input
               id={`edit-wish-cost-${item.id}`}
               name="cost"
               inputMode="numeric"
               placeholder={f.costLabel}
               defaultValue={v.cost ?? String(item.cost)}
-              className="h-10 w-full rounded-md pr-8 tabular-nums"
+              className="h-10 min-w-0 flex-1 rounded-md text-right tabular-nums"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-sm text-muted-foreground select-none"
+              className="inline-flex h-10 shrink-0 items-center rounded-md border border-border bg-surface-2 px-3 text-sm font-medium text-muted-foreground select-none"
             >
               ₫
             </span>
@@ -412,7 +315,7 @@ function EditWishlistRow({
           <Err msg={err.cost} />
         </div>
 
-        <div className="grid gap-1.5">
+        <div className="grid gap-2">
           <label
             htmlFor={`edit-wish-prio-${item.id}`}
             className="text-13 font-medium text-foreground"
@@ -443,23 +346,22 @@ function EditWishlistRow({
       </div>
 
       <div className="flex items-center justify-end gap-2 pt-1">
-        <Button
+        <button
           type="button"
-          variant="outline"
-          size="sm"
+          data-slot="wish-edit-action"
           onClick={onClose}
-          className={`h-9 cursor-pointer rounded-lg px-3.5 text-13 font-medium ${FOCUS_RING_CLASS}`}
+          className={`inline-flex h-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface px-4 text-13 font-medium text-foreground transition-colors duration-150 hover:bg-surface-2 ${FOCUS_RING_CLASS}`}
         >
           {labels.cancelBtn}
-        </Button>
-        <Button
+        </button>
+        <button
           type="submit"
-          size="sm"
+          data-slot="wish-edit-action"
           disabled={pending}
-          className={`h-9 cursor-pointer rounded-lg bg-accent px-3.5 text-13 font-medium text-accent-foreground hover:bg-accent-hover ${FOCUS_RING_CLASS}`}
+          className={`inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-accent px-4 text-13 font-medium text-accent-foreground transition-colors duration-150 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50 ${FOCUS_RING_CLASS}`}
         >
           {pending ? labels.saving : labels.saveBtn}
-        </Button>
+        </button>
       </div>
     </form>
   );
@@ -467,7 +369,7 @@ function EditWishlistRow({
 
 const Err = ({ msg }: { msg?: string[] }) =>
   msg ? (
-    <p role="alert" className="mt-0.5 text-xs font-medium text-danger">
+    <p role="alert" className="mt-1 text-13 text-expense">
       {msg[0]}
     </p>
   ) : null;
